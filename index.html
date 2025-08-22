@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Python Playground 10</title>
+    <!-- Use Tailwind CSS for a modern, responsive design -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Import Pyodide for running Python in the browser -->
+    <script src="https://cdn.jsdelivr.net/pyodide/v0.25.0/full/pyodide.js"></script>
+    <style>
+        /* Custom CSS for a clean, centered layout */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f3f4f6;
+        }
+        .container {
+            max-width: 800px;
+            margin: auto;
+            padding: 2rem;
+        }
+        .code-editor {
+            font-family: 'Courier New', Courier, monospace;
+            background-color: #000000; /* Black */
+            color: #e2e8f0; /* text-gray-200 */
+            border-radius: 0.5rem;
+            padding: 1rem;
+            overflow-x: auto;
+        }
+        .output-box {
+            background-color: #1a202c; /* bg-gray-900 */
+            color: #a0aec0; /* text-gray-400 */
+            border-radius: 0.5rem;
+            padding: 1rem;
+            white-space: pre-wrap;
+            min-height: 50px;
+            box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.6);
+        }
+    </style>
+</head>
+<body class="bg-gray-100">
+
+    <div class="container bg-white shadow-xl rounded-2xl my-8">
+
+        <!-- Header and Introduction -->
+        <header class="text-center p-6 border-b border-gray-200">
+            <h1 class="text-4xl font-bold text-gray-800">Python Playground 10</h1>
+            <h2 class="text-2xl font-semibold text-gray-600 mt-2">Lists, Combinations, & Permutations</h2>
+            <p class="text-gray-500 mt-4">
+                In this worksheet, we'll learn how to use Python lists and the `random` module to work with combinations and permutations.
+            </p>
+        </header>
+
+        <!-- Main Content -->
+        <main class="p-6">
+
+            <!-- Part 1: Permutation vs. Combination -->
+            <div class="bg-gray-50 p-6 rounded-lg mb-6 border border-gray-200">
+                <h4 class="text-xl font-semibold text-gray-800 mb-2">Part 1: Permutation vs. Combination</h4>
+                <p class="text-gray-700 mb-4">The key difference is whether order matters. Run the code below to see the difference when choosing 2 people from a group of 3 (Alice, Bob, Charlie).</p>
+                <div class="code-editor">
+                    <textarea id="code1" class="w-full h-64 bg-transparent text-gray-200 border-none outline-none resize-none" readonly>import itertools
+
+people = ['Alice', 'Bob', 'Charlie']
+
+# Permutations: Order matters (e.g., Pres/VP is different from VP/Pres)
+perms = list(itertools.permutations(people, 2))
+print("PERMUTATIONS (Order Matters):")
+for p in perms:
+    print(f"- {p[0]} and {p[1]}")
+print(f"Total Permutations: {len(perms)}\n")
+
+
+# Combinations: Order does NOT matter (e.g., a 2-person committee)
+combs = list(itertools.combinations(people, 2))
+print("COMBINATIONS (Order Doesn't Matter):")
+for c in combs:
+    print(f"- {c[0]} and {c[1]}")
+print(f"Total Combinations: {len(combs)}")
+</textarea>
+                </div>
+                <div class="flex justify-end mt-4">
+                    <button id="runCode1" class="px-6 py-2 bg-green-600 text-white font-bold rounded-lg shadow-md hover:bg-green-700 transition-colors">Run Code</button>
+                </div>
+                <div class="mt-4">
+                    <p class="font-semibold text-gray-800">Output:</p>
+                    <pre id="output1" class="output-box"></pre>
+                </div>
+                <div class="bg-white p-4 rounded-lg border border-gray-300 mt-6">
+                    <p class="font-semibold text-gray-800">Analysis Question:</p>
+                    <textarea id="answer1" class="w-full mt-2 p-2 border border-gray-300 rounded-lg h-24" placeholder="Type your answer here...">In a lottery, you pick 6 numbers from a pool of 40. Does the order in which the numbers are drawn matter? Is this a permutation or a combination? Why?
+</textarea>
+                </div>
+            </div>
+
+            <!-- Part 2: Exploring List Methods -->
+            <div class="bg-gray-50 p-6 rounded-lg mb-6 border border-gray-200">
+                <h4 class="text-xl font-semibold text-gray-800 mb-2">Part 2: Exploring List Methods</h4>
+                <p class="text-gray-700 mb-4">A Python <strong>list</strong> is a collection of items. The code below tries to add a new student, 'David', to a list and then sort it alphabetically, but it has bugs. Fix the code so it works correctly.</p>
+                <div class="code-editor">
+                    <textarea id="code2" class="w-full h-48 bg-transparent text-gray-200 border-none outline-none resize-none">students = ['Charlie', 'Alice', 'Bob']
+print(f"Original list: {students}")
+
+# Add 'David' to the list
+students.add('David')
+
+# Sort the list alphabetically
+sorted_students = sort(students)
+
+print(f"Final list: {sorted_students}")
+</textarea>
+                </div>
+                <div class="flex justify-end mt-4 space-x-2">
+                    <button id="showHint2" class="px-6 py-2 bg-blue-600 text-white font-bold rounded-lg shadow-md hover:bg-blue-700 transition-colors">Show Hint</button>
+                    <button id="runCode2" class="px-6 py-2 bg-green-600 text-white font-bold rounded-lg shadow-md hover:bg-green-700 transition-colors">Run Code</button>
+                </div>
+                <div id="hint2" class="mt-4 p-4 bg-yellow-100 text-yellow-800 border-l-4 border-yellow-500 rounded-lg" style="display: none;">
+                    <p class="font-semibold">Hint:</p>
+                    <p>The method to add an item to a list is `.append()`. The function to sort a list is `sorted()`.</p>
+                </div>
+                <div class="mt-4">
+                    <p class="font-semibold text-gray-800">Output:</p>
+                    <pre id="output2" class="output-box"></pre>
+                </div>
+            </div>
+
+            <!-- Part 3: Using Factorials for Combinations -->
+            <div class="bg-gray-50 p-6 rounded-lg mb-6 border border-gray-200">
+                <h4 class="text-xl font-semibold text-gray-800 mb-2">Part 3: Using Factorials for Combinations</h4>
+                <p class="text-gray-700 mb-4">To calculate permutations and combinations, you need factorials (like 4! = 4 * 3 * 2 * 1). Python's `math` module makes this easy. Run the example below.</p>
+                <div class="code-editor">
+                    <textarea id="code3_example" class="w-full h-24 bg-transparent text-gray-200 border-none outline-none resize-none" readonly>import math
+
+# Example: Calculate 4 factorial
+result = math.factorial(4)
+print(f"4! is equal to {result}")
+</textarea>
+                </div>
+                <div class="flex justify-end mt-4">
+                    <button id="runCode3_example" class="px-6 py-2 bg-green-600 text-white font-bold rounded-lg shadow-md hover:bg-green-700 transition-colors">Run Example</button>
+                </div>
+                <div class="mt-4">
+                    <p class="font-semibold text-gray-800">Output:</p>
+                    <pre id="output3_example" class="output-box"></pre>
+                </div>
+
+                <hr class="my-6 border-gray-300">
+
+                <p class="text-gray-700 mb-4"><strong>Your Turn:</strong> Now, complete the code below to calculate 5 factorial.</p>
+                <div class="code-editor">
+                    <textarea id="code3" class="w-full h-40 bg-transparent text-gray-200 border-none outline-none resize-none">import math
+
+number = 5
+# Calculate the factorial of the number using the math module
+factorial_result = 0 # Your code here
+
+print(f"The factorial of {number} is {factorial_result}")
+</textarea>
+                </div>
+                <div class="flex justify-end mt-4">
+                    <button id="runCode3" class="px-6 py-2 bg-green-600 text-white font-bold rounded-lg shadow-md hover:bg-green-700 transition-colors">Run Code</button>
+                </div>
+                <div class="mt-4">
+                    <p class="font-semibold text-gray-800">Output:</p>
+                    <pre id="output3" class="output-box"></pre>
+                </div>
+
+                <hr class="my-6 border-gray-300">
+
+                <p class="text-gray-700 mb-4"><strong>Challenge:</strong> You have 10 ice cream toppings and can choose 3. How many combinations are possible? Use the formula `C(n, k) = n! / (k! * (n-k)!)` and `math.factorial()` to solve it.</p>
+                <div class="code-editor">
+                    <textarea id="code3_challenge" class="w-full h-48 bg-transparent text-gray-200 border-none outline-none resize-none">import math
+
+n = 10 # Total number of toppings
+k = 3  # Number of toppings to choose
+
+# Use the formula and math.factorial to find the number of combinations
+# combinations = ...
+
+print(f"There are {combinations} possible combinations of toppings.")
+</textarea>
+                </div>
+                <div class="flex justify-end mt-4">
+                    <button id="runCode3_challenge" class="px-6 py-2 bg-green-600 text-white font-bold rounded-lg shadow-md hover:bg-green-700 transition-colors">Run Code</button>
+                </div>
+                <div class="mt-4">
+                    <p class="font-semibold text-gray-800">Output:</p>
+                    <pre id="output3_challenge" class="output-box"></pre>
+                </div>
+            </div>
+
+            <!-- Part 4: Challenge - Lottery Draw -->
+            <div class="bg-gray-50 p-6 rounded-lg mb-6 border border-gray-200">
+                <h4 class="text-xl font-semibold text-gray-800 mb-2">Part 4: Challenge - Lottery Draw</h4>
+                <p class="text-gray-700 mb-4">Let's simulate a lottery! We have a list of numbers from 1 to 40. <strong>Your task is to use the `random.sample()` function to choose 6 winning numbers from the list.</strong> This function is perfect for combinations because it picks unique items without replacement.</p>
+                <div class="code-editor">
+                    <textarea id="code4" class="w-full h-48 bg-transparent text-gray-200 border-none outline-none resize-none">import random
+
+# A list of all possible lottery numbers
+number_pool = list(range(1, 41))
+
+# Choose 6 unique numbers from the pool
+# winning_numbers = random.sample(..., ...)
+
+# Sort the numbers for easy reading
+winning_numbers.sort()
+
+print("And the winning lottery numbers are...")
+print(winning_numbers)
+</textarea>
+                </div>
+                <div class="flex justify-end mt-4">
+                    <button id="runCode4" class="px-6 py-2 bg-green-600 text-white font-bold rounded-lg shadow-md hover:bg-green-700 transition-colors">Run Code</button>
+                </div>
+                <div class="mt-4">
+                    <p class="font-semibold text-gray-800">Output:</p>
+                    <pre id="output4" class="output-box"></pre>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        let pyodide;
+        let isPyodideReady = false;
+
+        // --- Pyodide Setup ---
+        const runCode1Button = document.getElementById('runCode1');
+        const code1Textarea = document.getElementById('code1');
+        const output1Pre = document.getElementById('output1');
+        const runCode2Button = document.getElementById('runCode2');
+        const code2Textarea = document.getElementById('code2');
+        const output2Pre = document.getElementById('output2');
+        const showHint2Button = document.getElementById('showHint2');
+        const hint2Box = document.getElementById('hint2');
+        const runCode3ExampleButton = document.getElementById('runCode3_example');
+        const code3ExampleTextarea = document.getElementById('code3_example');
+        const output3ExamplePre = document.getElementById('output3_example');
+        const runCode3Button = document.getElementById('runCode3');
+        const code3Textarea = document.getElementById('code3');
+        const output3Pre = document.getElementById('output3');
+        const runCode3ChallengeButton = document.getElementById('runCode3_challenge');
+        const code3ChallengeTextarea = document.getElementById('code3_challenge');
+        const output3ChallengePre = document.getElementById('output3_challenge');
+        const runCode4Button = document.getElementById('runCode4');
+        const code4Textarea = document.getElementById('code4');
+        const output4Pre = document.getElementById('output4');
+
+        async function loadPyodideAndSetButtons() {
+            const outputs = [output1Pre, output2Pre, output3ExamplePre, output3Pre, output3ChallengePre, output4Pre];
+            outputs.forEach(o => o.textContent = 'Loading Python interpreter...');
+            const buttons = [runCode1Button, runCode2Button, showHint2Button, runCode3ExampleButton, runCode3Button, runCode3ChallengeButton, runCode4Button];
+            buttons.forEach(b => b.disabled = true);
+
+            try {
+                pyodide = await loadPyodide();
+                isPyodideReady = true;
+                outputs.forEach(o => o.textContent = 'Python interpreter loaded. Ready to run code!');
+            } catch (error) {
+                console.error("Pyodide loading failed:", error);
+                outputs.forEach(o => o.textContent = 'Failed to load Python. Please refresh the page.');
+            } finally {
+                buttons.forEach(b => b.disabled = false);
+            }
+        }
+
+        runCode1Button.addEventListener('click', () => runPythonCode(code1Textarea.value, output1Pre));
+        runCode2Button.addEventListener('click', () => runPythonCode(code2Textarea.value, output2Pre));
+        showHint2Button.addEventListener('click', () => { hint2Box.style.display = 'block'; });
+        runCode3ExampleButton.addEventListener('click', () => runPythonCode(code3ExampleTextarea.value, output3ExamplePre));
+        runCode3Button.addEventListener('click', () => runPythonCode(code3Textarea.value, output3Pre));
+        runCode3ChallengeButton.addEventListener('click', () => runPythonCode(code3ChallengeTextarea.value, output3ChallengePre));
+        runCode4Button.addEventListener('click', () => runPythonCode(code4Textarea.value, output4Pre));
+
+        async function runPythonCode(code, outputElement) {
+            outputElement.textContent = 'Running...';
+            if (!isPyodideReady) {
+                outputElement.textContent = 'Pyodide is not loaded yet.';
+                return;
+            }
+            try {
+                await pyodide.runPythonAsync(`
+import sys, io
+sys.stdout = io.StringIO()
+                `);
+                await pyodide.runPythonAsync(code);
+                let output = await pyodide.runPythonAsync("sys.stdout.getvalue()");
+                outputElement.textContent = output;
+            } catch (error) {
+                let errorMessage = await pyodide.runPythonAsync("sys.stdout.getvalue()");
+                outputElement.textContent = `Error:\n${error}\n\nPython Output:\n${errorMessage}`;
+            } finally {
+                await pyodide.runPythonAsync("sys.stdout = sys.__stdout__");
+            }
+        }
+
+        window.onload = loadPyodideAndSetButtons;
+    </script>
+</body>
+</html>
